@@ -111,10 +111,17 @@ if [[ $SKIP_APT -eq 0 ]]; then
     python3-scapy python3-paramiko python3-requests
     python3-evdev python3-pyudev python3-serial
     tcpdump bettercap git curl ca-certificates fonts-dejavu-core
-    build-essential libffi-dev libssl-dev libdbus-1-dev libglib2.0-dev python3-dbus
   )
   apt-get install -y --no-install-recommends "${BASE_PACKAGES[@]}" \
     || fail "Base package install failed."
+
+  # Build headers are optional. They can conflict with newer Pi OS runtime
+  # packages, and the toolkit can run without them.
+  BUILD_PACKAGES=(
+    build-essential libffi-dev libssl-dev libdbus-1-dev libglib2.0-dev python3-dbus
+  )
+  apt-get install -y --no-install-recommends "${BUILD_PACKAGES[@]}" \
+    || warn "Some optional build packages could not be installed; continuing."
 else
   info "Skipping base package install (--skip-apt)."
 fi
