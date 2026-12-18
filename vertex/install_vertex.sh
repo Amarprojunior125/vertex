@@ -16,9 +16,31 @@ warn()  { printf "\e[1;33m[WARN]\e[0m %s\n"  "$*"; }
 fail()  { printf "\e[1;31m[FAIL]\e[0m %s\n"  "$*"; exit 1; }
 cmd()   { command -v "$1" >/dev/null 2>&1; }
 
-# ───── mode flag ─────────────────────────────────────────────
+# ───── mode flags ────────────────────────────────────────────
 UPDATE_MODE=0
-[[ "${1:-}" == "--update" ]] && UPDATE_MODE=1
+DISPLAY_ARG=""
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --update) UPDATE_MODE=1; shift ;;
+    --display)
+      [[ $# -ge 2 ]] || fail "--display needs a value"
+      DISPLAY_ARG="$2"
+      shift 2
+      ;;
+    --display=*) DISPLAY_ARG="${1#*=}"; shift ;;
+    -h|--help)
+      echo "Usage: install_vertex.sh [--update] [--display ST7735_128|ST7789_240|CARDPUTER_320]"
+      exit 0
+      ;;
+    *) fail "Unknown option: $1" ;;
+  esac
+done
+if [[ -n "$DISPLAY_ARG" ]]; then
+  case "$DISPLAY_ARG" in
+    ST7735_128|ST7789_240|CARDPUTER_320) ;;
+    *) fail "Unknown display type: $DISPLAY_ARG" ;;
+  esac
+fi
 
 # ───── auto-detect CardputerZero hardware ────────────────────
 IS_CARDPUTER=0
@@ -49,7 +71,10 @@ add_dtparam() {
 }
 
 # ───── 1‑b ▸ select display type ─────────────────────────────
-if [[ $UPDATE_MODE -eq 1 ]]; then
+if [[ -n "$DISPLAY_ARG" ]]; then
+  DISPLAY_TYPE="$DISPLAY_ARG"
+  info "Display type selected by option: $DISPLAY_TYPE"
+elif [[ $UPDATE_MODE -eq 1 ]]; then
   # Auto-detect from existing gui_conf.json
   DISPLAY_TYPE=$(python3 -c "
 import json
@@ -59,7 +84,7 @@ try:
 except: print('ST7735_128')
 " 2>/dev/null)
   info "Update mode: detected display $DISPLAY_TYPE from gui_conf.json"
-else
+elif [[ -t 0 ]]; then
   step "Display configuration"
   echo ""
   echo "  Which LCD screen are you using?"
@@ -80,6 +105,14 @@ else
     3) DISPLAY_TYPE="CARDPUTER_320" ;;
     *) DISPLAY_TYPE="ST7735_128" ;;
   esac
+else
+  # Non-interactive install: default to the Waveshare 1.44" HAT.
+  if [[ $IS_CARDPUTER -eq 1 ]]; then
+    DISPLAY_TYPE="CARDPUTER_320"
+    info "CardputerZero hardware auto-detected!"
+  else
+    DISPLAY_TYPE="ST7735_128"
+  fi
 fi
 info "Selected display: $DISPLAY_TYPE"
 

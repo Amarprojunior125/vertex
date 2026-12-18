@@ -45,6 +45,7 @@ or exits to the launcher.
 ## Repo layout
 
 ```
+install.sh       One-command installer for the whole toolkit
 assets/          Logo image
 lcdhat/          LCD launcher and apps (including Vertex splash and old UI files)
 pwn/             Fennec (Pwnagotchi) UI files and KEY3 plugin
@@ -52,23 +53,34 @@ vertex/          Vertex app source, WebUI, payloads and assets
 pentest/         penkit.py CLI and notes
 pwncfg/          systemd unit files, config and helper scripts
 badusb/scripts/  Ducky Scripts for the BadUSB app
-docs/SETUP.md    Install and setup steps
+docs/SETUP.md    Install and setup notes
 ```
 
 ## Quick start
 
-See [docs/SETUP.md](docs/SETUP.md) for full install steps. In short:
+On the Raspberry Pi, run this single command:
 
-1. Copy `lcdhat/`, `badusb/` and `pentest/` to `/home/amarpi/`.
-2. Copy `vertex/` to `/root/vertex/` and install it with `install_vertex.sh`
-   (see `vertex/README.md`).
-3. Copy `pwncfg/*.service` to `/etc/systemd/system/` and the helper scripts
-   to `/usr/local/sbin/` or `/usr/bin/`, then run `systemctl daemon-reload`.
-4. Enable `lcd-launcher.service`: `sudo systemctl enable --now lcd-launcher`.
-5. Install the Python packages from `requirements.txt`.
+```bash
+git clone https://github.com/Amarprojunior125/vertex.git ~/vertex && sudo bash ~/vertex/install.sh
+```
 
-The unit files assume the Pi user is `amarpi`. Change the paths if your
-user name is different.
+The repo is private. When Git asks for a password, use a GitHub personal
+access token with `repo` scope. If you use the GitHub CLI, run this instead:
+
+```bash
+gh repo clone Amarprojunior125/vertex ~/vertex && sudo bash ~/vertex/install.sh
+```
+
+The installer installs the packages, copies all apps, installs Vertex and
+its services, installs Fennec files, enables the LCD launcher, and starts
+it. It works with the current login user, not only `amarpi`. To reinstall
+or update, run `sudo bash ~/vertex/install.sh`.
+
+It uses the Waveshare 1.44" LCD by default. For another display, add
+`--display ST7789_240` or `--display CARDPUTER_320`.
+
+A reboot is recommended after the install. BadUSB OTG is off by default;
+see [docs/SETUP.md](docs/SETUP.md) to enable it.
 
 ## Notes and limits
 
