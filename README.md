@@ -1,4 +1,6 @@
-# Pi 4 LCD Security Toolkit
+# Vertex
+
+Raspberry Pi 4 Waveshare LCD security toolkit.
 
 <p align="center">
   <img src="assets/logo.png" alt="Vertex logo" width="280">

@@ -1,4 +1,4 @@
-# Setup
+# Vertex setup
 
 Target: Raspberry Pi 4 with Raspberry Pi OS, a Waveshare 1.44" LCD HAT,
 and a Pwnagotchi install at `/opt/pwnagotchi` with its venv at `/opt/.pwn`.
