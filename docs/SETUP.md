@@ -39,10 +39,12 @@ chmod +x /home/amarpi/lcdhat/badusb_enable.sh
 sudo cp pwncfg/*.service /etc/systemd/system/
 sudo cp pwncfg/bettercap-launcher pwncfg/pwnagotchi-launcher \
   pwncfg/fennec-to-launcher.sh /usr/local/sbin/
-sudo cp pwncfg/pwn-monstart pwncfg/pwn-monstop /usr/local/sbin/
+sudo cp pwncfg/pwn-monstart pwncfg/pwn-monstop \
+  pwncfg/vertex-caddy-autoconfig.sh pwncfg/vertex-pin-wifi.sh /usr/local/sbin/
 sudo chmod +x /usr/local/sbin/bettercap-launcher \
   /usr/local/sbin/pwnagotchi-launcher /usr/local/sbin/fennec-to-launcher.sh \
-  /usr/local/sbin/pwn-monstart /usr/local/sbin/pwn-monstop
+  /usr/local/sbin/pwn-monstart /usr/local/sbin/pwn-monstop \
+  /usr/local/sbin/vertex-caddy-autoconfig.sh /usr/local/sbin/vertex-pin-wifi.sh
 ```
 
 Check the paths in the unit files. `WorkingDirectory` and `ExecStart` use
@@ -79,11 +81,13 @@ BadUSB needs USB-C peripheral mode:
 Plug the USB-C port into the target computer. Use these scripts only on
 computers you own or have permission to test.
 
-## 6. Vertex (optional)
+## 6. Vertex
 
-Vertex is a rebrand of RaspyJack. It is not in this repo. The launcher
-starts `vertex.service` when you select Vertex. Install and configure it
-separately before using that menu entry.
+Vertex is inspired by RaspyJack. Its source files are in `vertex/`.
+Copy the folder to `/root/vertex/` and run `sudo bash /root/vertex/install_vertex.sh`,
+or follow `vertex/README.md`. The launcher starts `vertex.service` when you
+select Vertex. `pwncfg/` also has the Vertex service files and helper
+scripts (`vertex-*.service`, `vertex-caddy-autoconfig.sh`, `vertex-pin-wifi.sh`).
 
 ## 7. LCD buttons
 

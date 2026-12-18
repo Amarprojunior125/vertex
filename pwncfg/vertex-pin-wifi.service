@@ -1,0 +1,13 @@
+[Unit]
+Description=Vertex Pin WiFi Interface Names
+After=systemd-udev-settle.service local-fs.target
+Wants=systemd-udev-settle.service
+Before=NetworkManager.service network.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/vertex-pin-wifi.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

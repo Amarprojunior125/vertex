@@ -1,0 +1,109 @@
+{
+  "chips": {
+    "esp32c3": {
+      "app": {
+        "offset": 131072,
+        "sha256": "ddc23baaa2cf937f9984ae7e2ac857cf350550067c56581c5857611a8d97fae8",
+        "size": 768064,
+        "slice": "merged"
+      },
+      "bootloader_offset": 0,
+      "flash_freq": "80m",
+      "flash_mode": "dio",
+      "flash_size": "4MB",
+      "merged": {
+        "file": "quartermaster-node-1.2.1-esp32c3.bin",
+        "offset": 0,
+        "sha256": "f12f8e8e81f4718de94b06f525a8b13812e92cac7b30523375238c42f989f407",
+        "size": 899136
+      },
+      "partition_offsets": {
+        "nvs": 36864,
+        "ota_0": 131072,
+        "ota_1": 1900544,
+        "otadata": 61440,
+        "phy_init": 69632
+      },
+      "partition_table_offset": 32768
+    },
+    "esp32c5": {
+      "app": {
+        "offset": 131072,
+        "sha256": "ae5d471022cb3ea2af32e6b6fc1e3f749f44dc28b86848814fc6d5ea44bac3cc",
+        "size": 1018672,
+        "slice": "merged"
+      },
+      "bootloader_offset": 8192,
+      "flash_freq": "80m",
+      "flash_mode": "dio",
+      "flash_size": "4MB",
+      "merged": {
+        "file": "quartermaster-node-1.2.1-esp32c5.bin",
+        "offset": 0,
+        "sha256": "f4f753c5d9ea8842be4dbbef5a56f7038d2592d2b7f0ec4517f9563467d2989c",
+        "size": 1149744
+      },
+      "partition_offsets": {
+        "nvs": 36864,
+        "ota_0": 131072,
+        "ota_1": 1900544,
+        "otadata": 61440,
+        "phy_init": 69632
+      },
+      "partition_table_offset": 32768
+    },
+    "esp32c6": {
+      "app": {
+        "offset": 131072,
+        "sha256": "07e19192ef117a6c2b83c9ec866e5dc7a6d36c760f1678d4b3533536814d2737",
+        "size": 965552,
+        "slice": "merged"
+      },
+      "bootloader_offset": 0,
+      "flash_freq": "80m",
+      "flash_mode": "dio",
+      "flash_size": "4MB",
+      "merged": {
+        "file": "quartermaster-node-1.2.1-esp32c6.bin",
+        "offset": 0,
+        "sha256": "b636cb1575fd24435d16eb196a098e178ff3e8010190587bb6fcd5eae29d0855",
+        "size": 1096624
+      },
+      "partition_offsets": {
+        "nvs": 36864,
+        "ota_0": 131072,
+        "ota_1": 1900544,
+        "otadata": 61440,
+        "phy_init": 69632
+      },
+      "partition_table_offset": 32768
+    },
+    "esp32s3": {
+      "app": {
+        "offset": 131072,
+        "sha256": "2f58fa816dd3033925acf4d0b087b06d0b100608e4600eda10902895480555b0",
+        "size": 729168,
+        "slice": "merged"
+      },
+      "bootloader_offset": 0,
+      "flash_freq": "80m",
+      "flash_mode": "dio",
+      "flash_size": "4MB",
+      "merged": {
+        "file": "quartermaster-node-1.2.1-esp32s3.bin",
+        "offset": 0,
+        "sha256": "1faa773b30ed7ff17246944c304cce4854d50914a0abc88577fb999645907945",
+        "size": 860240
+      },
+      "partition_offsets": {
+        "nvs": 36864,
+        "ota_0": 131072,
+        "ota_1": 1900544,
+        "otadata": 61440,
+        "phy_init": 69632
+      },
+      "partition_table_offset": 32768
+    }
+  },
+  "version": "1.2.1"
+}

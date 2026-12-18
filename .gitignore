@@ -8,3 +8,11 @@ venv/
 loot/
 .DS_Store
 Thumbs.db
+
+# Vertex runtime data and secrets
+vertex/loot/
+vertex/DNSSpoof/captures/
+vertex/.webui_*
+vertex/discord_webhook.txt
+vertex/wifi/*.log
+vertex/Responder/certs/

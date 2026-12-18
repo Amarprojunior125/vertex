@@ -1,7 +1,7 @@
 [Unit]
 Description=BadUSB Ducky toolkit on the LCD
 After=local-fs.target
-Conflicts=raspyjack.service pwnagotchi-manual.service bettercap.service pwnagotchi.service pi-monitor.service
+Conflicts=vertex.service pwnagotchi-manual.service bettercap.service pwnagotchi.service esp32div.service pi-monitor.service
 
 [Service]
 Type=simple

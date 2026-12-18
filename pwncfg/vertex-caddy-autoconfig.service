@@ -1,0 +1,14 @@
+[Unit]
+Description=Vertex Caddy auto-config (detect all IPs)
+After=network-online.target caddy.service
+Wants=network-online.target
+Requires=caddy.service
+
+[Service]
+Type=oneshot
+ExecStartPre=/bin/sleep 5
+ExecStart=/usr/local/sbin/vertex-caddy-autoconfig.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

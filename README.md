@@ -16,7 +16,7 @@ services, so only one app uses the LCD and GPIO at a time.
 
 | App | Service | What it does |
 |---|---|---|
-| **Vertex** | `vertex.service` | The former RaspyJack app, rebranded with a black/red/white LCD and web theme. Installed separately (not in this repo). |
+| **Vertex** | `vertex.service` | Wi-Fi, NFC/RFID, Sub-GHz, SDR and Bluetooth tools with a black/red/white LCD menu and a WebUI. Inspired by RaspyJack. Source files are in `vertex/`. |
 | **Fennec** | `pwnagotchi-manual.service` / `pwnagotchi.service` | Pwnagotchi with an animated 1-bit fox face UI. The mode screen offers **Manual** (no attacks) or **AI mode** (auto mode with bettercap and Wi-Fi attacks). |
 | **BadUSB** | `badusb.service` | Lists Ducky Scripts in `badusb/scripts/` and types the chosen script as a USB HID keyboard through the Pi USB-C port. Includes prank scripts and lab-only scripts. |
 | **Ethernet** | `ethernet.service` | LAN audit app on `eth0` with Scapy and tcpdump: ARP scan, ARP MITM, packet sniff, DHCP starve. |
@@ -46,8 +46,9 @@ or exits to the launcher.
 
 ```
 assets/          Logo image
-lcdhat/          LCD apps, drivers and previews
+lcdhat/          LCD launcher and apps (including Vertex splash and old UI files)
 pwn/             Fennec (Pwnagotchi) UI files and KEY3 plugin
+vertex/          Vertex app source, WebUI, payloads and assets
 pentest/         penkit.py CLI and notes
 pwncfg/          systemd unit files, config and helper scripts
 badusb/scripts/  Ducky Scripts for the BadUSB app
@@ -59,10 +60,12 @@ docs/SETUP.md    Install and setup steps
 See [docs/SETUP.md](docs/SETUP.md) for full install steps. In short:
 
 1. Copy `lcdhat/`, `badusb/` and `pentest/` to `/home/amarpi/`.
-2. Copy `pwncfg/*.service` to `/etc/systemd/system/` and the helper scripts
+2. Copy `vertex/` to `/root/vertex/` and install it with `install_vertex.sh`
+   (see `vertex/README.md`).
+3. Copy `pwncfg/*.service` to `/etc/systemd/system/` and the helper scripts
    to `/usr/local/sbin/` or `/usr/bin/`, then run `systemctl daemon-reload`.
-3. Enable `lcd-launcher.service`: `sudo systemctl enable --now lcd-launcher`.
-4. Install the Python packages from `requirements.txt`.
+4. Enable `lcd-launcher.service`: `sudo systemctl enable --now lcd-launcher`.
+5. Install the Python packages from `requirements.txt`.
 
 The unit files assume the Pi user is `amarpi`. Change the paths if your
 user name is different.
@@ -73,8 +76,10 @@ user name is different.
   fully verified. See the notes in `docs/SETUP.md`.
 * BadUSB needs USB-C peripheral mode and external 5V power on the GPIO
   pins. The enable step has not been run on every setup.
-* Vertex is a rebrand of RaspyJack and is installed separately; this repo
-  only holds the launcher entry for it.
+* Vertex is inspired by RaspyJack. Its full source is now in `vertex/`.
+* Runtime data from the Pi is not in this repo: loot and captures, logs,
+  backups, caches, and secret tokens such as `.webui_token` and the
+  Discord webhook. Add them again on the Pi if you need them.
 
 ## Disclaimer
 
@@ -86,4 +91,4 @@ are responsible for how you use these tools. The BadUSB scripts marked
 ## License
 
 MIT. See [LICENSE](LICENSE). Fennec files derived from Pwnagotchi keep their
-original license.
+original license. Vertex has its own MIT license in `vertex/LICENSE`.

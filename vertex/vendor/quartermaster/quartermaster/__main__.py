@@ -1,0 +1,126 @@
+"""Entry point: `python3 -m quartermaster`, installed as /usr/share/APPLaunch/bin/quartermaster."""
+
+import argparse
+from contextlib import ExitStack
+from functools import partial
+import os
+import signal
+import sys
+import tempfile
+import threading
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(prog="quartermaster", description="Quartermaster wardriver")
+    parser.add_argument("--display", choices=("cardputer", "st7735-128", "st7789-240"), default="cardputer",
+                        help="CardputerZero framebuffer or Waveshare 1.44-inch / 1.3-inch LCD HAT")
+    parser.add_argument("--no-splash", action="store_true", help="skip the boot animation")
+    parser.add_argument("--probe", action="store_true", help="print the adapters and GPS ports found, then exit")
+    parser.add_argument("--version", action="store_true", help="print the version, then exit")
+    args = parser.parse_args(argv)
+    os.umask(0o077)
+    # iw and the other radio tools live in /usr/sbin. The launcher's PATH has it, but a login shell's PATH on
+    # Raspberry Pi OS does not, and without it a `quartermaster` started from a terminal finds no Wi-Fi bands
+    # and cannot scan.
+    path = [d for d in os.environ.get("PATH", "/usr/bin:/bin").split(os.pathsep) if d]
+    os.environ["PATH"] = os.pathsep.join(path + [d for d in ("/usr/sbin", "/sbin") if d not in path])
+
+    from quartermaster import __version__
+    from quartermaster.system import config
+    if args.version:
+        print(__version__)
+        return 0
+    cardputer = args.display == "cardputer"
+    if args.probe:
+        from quartermaster.lora import sx1262
+        from quartermaster.system import hardware
+        gps_ports = partial(hardware.gps_candidates, cardputer=cardputer)
+        print("display  %s" % args.display)
+        for adapter in hardware.wifi_adapters():
+            print("wifi  %(interface)s  %(label)s  bands=%(bands)s  usb=%(usb_id)s  driver=%(driver)s" % adapter)
+        for adapter in hardware.stalled_usb_adapters():
+            title, detail = hardware.stall_words(hardware.explain(adapter))
+            print("wifi  (not starting)  %s  usb=%s  port=%s  %s" % (title, adapter["usb_id"], adapter["port"], detail))
+        for port in gps_ports():
+            print("gps   %(path)s  %(label)s" % port)
+        if cardputer:
+            cap = sx1262.Cap()
+            cap.start()
+            cap.wait(10)
+            print("lora  Cap LoRa-1262: %s" % ("found" if cap.found else sx1262.WORDS.get(cap.state, cap.state)))
+        return 0
+
+    cfg = config.load()
+    if not cardputer and cfg.get("gps_source") == "/dev/ttyS0":
+        cfg["gps_source"] = "auto"  # A setting carried over from a Cardputer's Cap / Grove connector.
+    with ExitStack() as cleanup:
+        try:
+            if cardputer:
+                from quartermaster.ui.display import FramebufferDisplay
+                from quartermaster.ui.keys import EvdevInput
+                display = FramebufferDisplay()
+                cleanup.callback(display.close)
+                keyboard = EvdevInput()
+            else:
+                # lgpio opens a notification FIFO relative to its working directory at import.
+                # Keep the pipe private, then return to the caller's directory before opening logs.
+                gpio_dir = cleanup.enter_context(tempfile.TemporaryDirectory(prefix="quartermaster-gpio-"))
+                with ExitStack() as startup:
+                    startup.callback(os.chdir, os.getcwd())
+                    os.chdir(gpio_dir)
+                    if "LG_WD" in os.environ:
+                        startup.callback(os.environ.__setitem__, "LG_WD", os.environ.pop("LG_WD"))
+                    from quartermaster.ui.hat import HatDisplay, HatInput
+                    display = HatDisplay(args.display)
+                    cleanup.callback(display.close)
+                    keyboard = HatInput()
+            cleanup.callback(keyboard.close)
+        except (OSError, ImportError) as exc:
+            print("Cannot open %s display or controls: %s" % (args.display, exc), file=sys.stderr)
+            return 2
+        intro = None
+        if not args.no_splash and cfg.get("splash", True):
+            from quartermaster.ui.splash import Intro
+            intro = Intro(display, None if cardputer else display.width)
+            cleanup.callback(intro.stop)
+
+        from quartermaster.lora import sx1262
+        from quartermaster.online import updates_check
+        from quartermaster.system import faults, hardware, selfupdate
+        from quartermaster.logbook import wigle
+        from quartermaster.ui.gfx import GREEN
+        from quartermaster.modes.engine import DEFAULT_ROOT
+        from quartermaster.logbook.gnss import GPS
+        from quartermaster.system.power import Rails
+        from quartermaster.ui.app import App, HardwareWatch
+        faults.path = DEFAULT_ROOT / "errors.log"
+        gps_ports = partial(hardware.gps_candidates, cardputer=cardputer)
+        rails = Rails() if cardputer else Rails(())
+        cleanup.callback(rails.restore_all)
+        gps = GPS(cfg.get("gps_source", "auto"), candidates=gps_ports, rails=rails, power=cfg.get("gps_power", True))
+        stopped = threading.Event()
+        worker = threading.Thread(target=gps.run, args=(stopped,), daemon=True, name="gps")
+        worker.start()
+        cleanup.callback(worker.join, 3)
+        cleanup.callback(stopped.set)
+        app = App(display, keyboard, gps, cfg, root=DEFAULT_ROOT, splash=not args.no_splash, intro=intro,
+                  hw=HardwareWatch(gps_ports=gps_ports), cap=sx1262.Cap(rails, cardputer=cardputer),
+                  updates=updates_check.check if cardputer else updates_check.check_pi)
+        wigle.prune_empty(app.logs_dir)
+
+        def stop(*_):
+            app.running = False
+            stopped.set()
+        for sig in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
+            signal.signal(sig, stop)
+        replaced = selfupdate.updated_from()
+        if replaced and replaced != __version__:
+            app.toast("Updated from %s to %s." % (replaced, __version__), GREEN, 6)
+        app.run()
+    if isinstance(getattr(app, "restart_for", None), str):
+        selfupdate.restart()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

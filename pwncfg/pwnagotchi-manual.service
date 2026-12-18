@@ -2,7 +2,7 @@
 Description=Fennec (Pwnagotchi) manual mode on the LCD (no attacks)
 After=network.target
 Wants=network.target
-Conflicts=raspyjack.service bettercap.service pwnagotchi.service
+Conflicts=vertex.service bettercap.service pwnagotchi.service
 
 [Service]
 Type=simple

@@ -4,8 +4,8 @@ Documentation=https://pwnagotchi.org
 Wants=network.target bettercap.service
 After=network.target bettercap.service
 Requires=bettercap.service
-# RaspyJack and Pwnagotchi both use the LCD, so stop RaspyJack when Pwnagotchi starts.
-Conflicts=raspyjack.service
+# Vertex and Pwnagotchi both use the LCD, so stop Vertex when Pwnagotchi starts.
+Conflicts=vertex.service
 
 [Service]
 Type=simple

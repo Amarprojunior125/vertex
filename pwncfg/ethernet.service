@@ -1,7 +1,7 @@
 [Unit]
 Description=Ethernet LAN audit and attack LCD app
 After=local-fs.target
-Conflicts=raspyjack.service pwnagotchi-manual.service bettercap.service pwnagotchi.service pi-monitor.service badusb.service
+Conflicts=vertex.service pwnagotchi-manual.service bettercap.service pwnagotchi.service esp32div.service pi-monitor.service badusb.service nmap.service
 
 [Service]
 Type=simple

@@ -1,7 +1,7 @@
 [Unit]
 Description=Pi Monitor on the LCD
 After=local-fs.target
-Conflicts=raspyjack.service pwnagotchi-manual.service bettercap.service pwnagotchi.service
+Conflicts=vertex.service pwnagotchi-manual.service bettercap.service pwnagotchi.service esp32div.service
 
 [Service]
 Type=simple

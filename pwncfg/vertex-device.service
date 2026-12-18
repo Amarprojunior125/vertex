@@ -1,0 +1,19 @@
+[Unit]
+Description=Vertex Device Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/vertex
+ExecStart=/usr/bin/python3 /root/vertex/device_server.py
+Restart=on-failure
+User=root
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONPATH=/root/vertex
+Environment=VX_WS_TOKEN_FILE=/root/vertex/.webui_token
+Environment=VX_WEB_AUTH_SECRET_FILE=/root/vertex/.webui_session_secret
+Environment=VX_WEB_AUTH_FILE=/root/vertex/.webui_auth.json
+
+[Install]
+WantedBy=multi-user.target

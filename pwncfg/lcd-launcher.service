@@ -1,5 +1,5 @@
 [Unit]
-Description=LCD launcher for RaspyJack and Pwnagotchi
+Description=LCD launcher for Vertex and Pwnagotchi
 After=local-fs.target
 
 [Service]

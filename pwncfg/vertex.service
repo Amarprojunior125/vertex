@@ -1,0 +1,16 @@
+[Unit]
+Description=Vertex UI Service
+After=network-online.target local-fs.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/vertex
+ExecStart=/usr/bin/python3 /root/vertex/vertex.py
+Restart=on-failure
+User=root
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONPATH=/root/vertex
+
+[Install]
+WantedBy=multi-user.target

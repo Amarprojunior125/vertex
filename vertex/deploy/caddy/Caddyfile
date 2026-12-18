@@ -1,0 +1,10 @@
+# Vertex HTTPS reverse proxy (self-signed cert).
+# Cert is auto-generated at boot by vx-cert.service with current IPs.
+
+:443 {
+    tls /etc/caddy/certs/vertex.crt /etc/caddy/certs/vertex.key
+
+    @ws path /ws*
+    reverse_proxy @ws 127.0.0.1:8765
+    reverse_proxy 127.0.0.1:8080
+}
