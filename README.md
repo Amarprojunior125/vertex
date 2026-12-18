@@ -6,6 +6,10 @@ Raspberry Pi 4 Waveshare LCD security toolkit.
   <img src="assets/logo.png" alt="Vertex logo" width="280">
 </p>
 
+<p align="center">
+  Follow <a href="https://www.tiktok.com/@ajunior2026">@ajunior2026 on TikTok</a> to support me.
+</p>
+
 A Raspberry Pi 4 with a Waveshare 1.44" LCD HAT (128x128) used as a small
 on-screen security toolkit. A launcher starts apps on demand with systemd
 services, so only one app uses the LCD and GPIO at a time.
@@ -64,8 +68,7 @@ On the Raspberry Pi, run this single command:
 git clone https://github.com/Amarprojunior125/vertex.git ~/vertex && sudo bash ~/vertex/install.sh
 ```
 
-The repo is private. When Git asks for a password, use a GitHub personal
-access token with `repo` scope. If you use the GitHub CLI, run this instead:
+The repo is public. If you use the GitHub CLI, run this instead:
 
 ```bash
 gh repo clone Amarprojunior125/vertex ~/vertex && sudo bash ~/vertex/install.sh
