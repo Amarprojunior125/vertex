@@ -1,0 +1,11 @@
+REM Name: System info dump (lab / owned PC only)
+REM Description: Saves host, user, network config and system details to the Desktop and opens it
+DELAY 1000
+GUI r
+DELAY 700
+STRING powershell
+ENTER
+DELAY 1500
+DEFAULT_DELAY 15
+STRING $o=@(); $o+=hostname; $o+=whoami; $o+=ipconfig /all; $o+=systeminfo; $o | Out-File "$env:USERPROFILE\Desktop\sysinfo.txt"; notepad "$env:USERPROFILE\Desktop\sysinfo.txt"
+ENTER

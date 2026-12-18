@@ -1,0 +1,11 @@
+REM Name: Startup folder persistence demo (lab / owned PC only)
+REM Description: Drops a harmless text file in the Windows Startup folder to show the risk
+DELAY 1000
+GUI r
+DELAY 700
+STRING powershell
+ENTER
+DELAY 1500
+DEFAULT_DELAY 15
+STRING Set-Content -Path "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Startup\usb_demo.txt" -Value 'BadUSB demo: a real attacker could place malware here.'; notepad "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Startup\usb_demo.txt"
+ENTER

@@ -1,0 +1,56 @@
+[main]
+# Must match the Linux hostname (/etc/hostname), or Pwnagotchi changes it and reboots.
+name = "amarpi"
+lang = "en"
+# The USB Wi-Fi adapter (MT7612U) is the only adapter that can use monitor mode.
+iface = "wlan1mon"
+mon_start_cmd = "/usr/local/sbin/pwn-monstart"
+mon_stop_cmd = "/usr/local/sbin/pwn-monstop"
+
+# Keep system-changing or online plugins off for now.
+[main.plugins.auto_backup]
+enabled = false
+
+[main.plugins.auto-update]
+enabled = false
+
+[main.plugins.grid]
+enabled = false
+
+[main.plugins.fix_services]
+enabled = false
+
+[main.plugins.memtemp]
+enabled = false
+
+[main.plugins.wpa-sec]
+enabled = false
+
+[main.plugins.webcfg]
+enabled = false
+
+# KEY3 (GPIO 16) returns to the LCD launcher.
+[main.plugins.fennec_buttons]
+enabled = true
+
+[personality]
+# No pwngrid mesh service is installed, so do not advertise to it.
+advertise = false
+
+[ui]
+invert = true
+# Fennec fox face animation refresh rate
+fps = 5.0
+
+[ui.display]
+enabled = true
+type = "waveshare144lcd"
+rotation = 180
+
+[bettercap]
+handshakes = "/etc/pwnagotchi/handshakes"
+hostname = "127.0.0.1"
+scheme = "http"
+port = 8081
+username = "pwnagotchi"
+password = "pwnagotchi"

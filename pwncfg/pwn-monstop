@@ -1,0 +1,14 @@
+#!/bin/bash
+# Remove the Pwnagotchi monitor interface and give wlan1 back to NetworkManager.
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+if [ -e /sys/class/net/wlan1mon ]; then
+    ip link set wlan1mon down 2>/dev/null || true
+    iw dev wlan1mon del 2>/dev/null || true
+fi
+if [ -e /sys/class/net/wlan1 ]; then
+    ip link set wlan1 up 2>/dev/null || true
+    if command -v nmcli >/dev/null 2>&1; then
+        nmcli device set wlan1 managed yes >/dev/null 2>&1 || true
+    fi
+fi
+exit 0

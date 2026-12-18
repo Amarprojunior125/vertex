@@ -1,0 +1,15 @@
+[Unit]
+Description=Ethernet LAN audit and attack LCD app
+After=local-fs.target
+Conflicts=raspyjack.service pwnagotchi-manual.service bettercap.service pwnagotchi.service pi-monitor.service badusb.service
+
+[Service]
+Type=simple
+WorkingDirectory=/home/amarpi/lcdhat
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /home/amarpi/lcdhat/ethernet_ui.py
+Restart=no
+User=root
+
+[Install]
+WantedBy=multi-user.target

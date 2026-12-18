@@ -1,0 +1,5 @@
+#!/bin/bash
+# Start the bettercap API that Pwnagotchi controls.
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+/usr/local/sbin/pwn-monstart || exit 1
+exec /usr/bin/bettercap -no-colors -caplet pwnagotchi-auto -iface wlan1mon

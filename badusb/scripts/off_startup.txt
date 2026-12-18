@@ -1,0 +1,11 @@
+REM Name: Startup items dump (lab / owned PC only)
+REM Description: Lists programs that run at logon to the Desktop and opens it
+DELAY 1000
+GUI r
+DELAY 700
+STRING powershell
+ENTER
+DELAY 1500
+DEFAULT_DELAY 15
+STRING Get-CimInstance Win32_StartupCommand | Select-Object Name, Command, Location, User | Out-File "$env:USERPROFILE\Desktop\startup_items.txt"; notepad "$env:USERPROFILE\Desktop\startup_items.txt"
+ENTER

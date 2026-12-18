@@ -1,0 +1,11 @@
+REM Name: Network recon dump (lab / owned PC only)
+REM Description: Saves IP config, ARP table and open ports to the Desktop and opens it
+DELAY 1000
+GUI r
+DELAY 700
+STRING powershell
+ENTER
+DELAY 1500
+DEFAULT_DELAY 15
+STRING $o=@(); $o+=ipconfig /all; $o+=arp -a; $o+=netstat -ano; $o | Out-File "$env:USERPROFILE\Desktop\network_recon.txt"; notepad "$env:USERPROFILE\Desktop\network_recon.txt"
+ENTER

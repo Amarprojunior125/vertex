@@ -1,0 +1,22 @@
+[Unit]
+Description=Pwnagotchi
+Documentation=https://pwnagotchi.org
+Wants=network.target bettercap.service
+After=network.target bettercap.service
+Requires=bettercap.service
+# RaspyJack and Pwnagotchi both use the LCD, so stop RaspyJack when Pwnagotchi starts.
+Conflicts=raspyjack.service
+
+[Service]
+Type=simple
+WorkingDirectory=/root
+ExecStart=/usr/bin/pwnagotchi-launcher
+Restart=always
+RestartSec=30
+TasksMax=infinity
+LimitNPROC=infinity
+StandardOutput=append:/etc/pwnagotchi/log/pwnagotchi.log
+StandardError=append:/etc/pwnagotchi/log/pwnagotchi.log
+
+[Install]
+WantedBy=multi-user.target

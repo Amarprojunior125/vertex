@@ -1,0 +1,20 @@
+#!/bin/bash
+# Create the monitor mode interface Pwnagotchi uses, on the USB Wi-Fi adapter (wlan1).
+# The adapter cannot change channels while it is connected to a normal network,
+# so release it from NetworkManager first. pwn-monstop gives it back.
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+if [ ! -e /sys/class/net/wlan1 ]; then
+    echo "pwn-monstart: wlan1 (USB Wi-Fi adapter) not found" >&2
+    exit 1
+fi
+rfkill unblock wifi 2>/dev/null || true
+if command -v nmcli >/dev/null 2>&1; then
+    nmcli device set wlan1 managed no >/dev/null 2>&1 || true
+fi
+ip link set wlan1 down 2>/dev/null || true
+if [ ! -e /sys/class/net/wlan1mon ]; then
+    PHY="$(basename "$(readlink -f /sys/class/net/wlan1/phy80211)")"
+    iw phy "$PHY" interface add wlan1mon type monitor || exit 1
+fi
+ip link set wlan1mon up || exit 1
+exit 0

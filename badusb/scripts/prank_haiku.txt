@@ -1,0 +1,18 @@
+REM Name: Notepad haiku
+REM Description: Opens Notepad and types a short USB safety poem
+DELAY 1000
+GUI r
+DELAY 600
+STRING notepad
+ENTER
+DELAY 900
+DEFAULT_DELAY 15
+STRING Dust off your ports and check every plug,
+ENTER
+STRING a free USB stick can hide a bug.
+ENTER
+DELAY 300
+STRING Never trust gifts that click when they land,
+ENTER
+STRING unplug the stranger - keep your data in hand.
+ENTER

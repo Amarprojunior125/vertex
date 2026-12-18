@@ -1,0 +1,15 @@
+[Unit]
+Description=BadUSB Ducky toolkit on the LCD
+After=local-fs.target
+Conflicts=raspyjack.service pwnagotchi-manual.service bettercap.service pwnagotchi.service pi-monitor.service
+
+[Service]
+Type=simple
+WorkingDirectory=/home/amarpi/lcdhat
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /home/amarpi/lcdhat/badusb_ui.py
+Restart=no
+User=root
+
+[Install]
+WantedBy=multi-user.target

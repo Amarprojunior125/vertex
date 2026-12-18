@@ -1,0 +1,8 @@
+#!/bin/bash
+# Start Pwnagotchi in auto mode. Start bettercap first if it is not running.
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+if ! systemctl is-active --quiet bettercap; then
+    systemctl restart bettercap
+    sleep 3
+fi
+exec /opt/.pwn/bin/pwnagotchi

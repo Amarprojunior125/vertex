@@ -1,0 +1,82 @@
+# Pi 4 LCD Security Toolkit
+
+A Raspberry Pi 4 with a Waveshare 1.44" LCD HAT (128x128) used as a small
+on-screen security toolkit. A launcher starts apps on demand with systemd
+services, so only one app uses the LCD and GPIO at a time.
+
+![Launcher preview](lcdhat/launcher_preview.png)
+
+## Apps
+
+| App | Service | What it does |
+|---|---|---|
+| **Vertex** | `vertex.service` | The former RaspyJack app, rebranded with a black/red/white LCD and web theme. Installed separately (not in this repo). |
+| **Fennec** | `pwnagotchi-manual.service` / `pwnagotchi.service` | Pwnagotchi with an animated 1-bit fox face UI. The mode screen offers **Manual** (no attacks) or **AI mode** (auto mode with bettercap and Wi-Fi attacks). |
+| **BadUSB** | `badusb.service` | Lists Ducky Scripts in `badusb/scripts/` and types the chosen script as a USB HID keyboard through the Pi USB-C port. Includes prank scripts and lab-only scripts. |
+| **Ethernet** | `ethernet.service` | LAN audit app on `eth0` with Scapy and tcpdump: ARP scan, ARP MITM, packet sniff, DHCP starve. |
+| **Pentest** | `pentest.service` | LCD front end for `pentest/penkit.py`: reverse-shell payloads, listener, hash crack helper, authorized login test. |
+| **Pi Monitor** | `pi-monitor.service` | Three status pages: system, network, and the state of the LCD services. |
+
+### Fennec (Pwnagotchi) UI
+
+* `pwn/fennec.py` defines 25 moods, each with its own pixel-art animation
+  (ear twitch, blink, sparkles, Zzz, hearts, and more).
+* `pwn/fennec_buttons.py` uses KEY3 (GPIO 16) to stop Fennec and return to
+  the launcher through `pwncfg/fennec-to-launcher.sh`.
+* `pwncfg/config.toml` is a Pwnagotchi config for the LCD HAT.
+
+![Fennec preview](pwn/fennec_ui_preview.png)
+
+### Controls
+
+All buttons are on the Waveshare 1.44" LCD HAT and are active low:
+KEY1=GPIO21, KEY2=GPIO20, KEY3=GPIO16, joystick up=GPIO6, down=GPIO19,
+left=GPIO5, right=GPIO26, press=GPIO13.
+
+In general: UP/DOWN/LEFT/RIGHT move, press or KEY1 selects, KEY3 goes back
+or exits to the launcher.
+
+## Repo layout
+
+```
+lcdhat/          LCD apps, drivers and previews
+pwn/             Fennec (Pwnagotchi) UI files and KEY3 plugin
+pentest/         penkit.py CLI and notes
+pwncfg/          systemd unit files, config and helper scripts
+badusb/scripts/  Ducky Scripts for the BadUSB app
+docs/SETUP.md    Install and setup steps
+```
+
+## Quick start
+
+See [docs/SETUP.md](docs/SETUP.md) for full install steps. In short:
+
+1. Copy `lcdhat/`, `badusb/` and `pentest/` to `/home/amarpi/`.
+2. Copy `pwncfg/*.service` to `/etc/systemd/system/` and the helper scripts
+   to `/usr/local/sbin/` or `/usr/bin/`, then run `systemctl daemon-reload`.
+3. Enable `lcd-launcher.service`: `sudo systemctl enable --now lcd-launcher`.
+4. Install the Python packages from `requirements.txt`.
+
+The unit files assume the Pi user is `amarpi`. Change the paths if your
+user name is different.
+
+## Notes and limits
+
+* Physical button presses, real LCD output and some app paths are not
+  fully verified. See the notes in `docs/SETUP.md`.
+* BadUSB needs USB-C peripheral mode and external 5V power on the GPIO
+  pins. The enable step has not been run on every setup.
+* Vertex is a rebrand of RaspyJack and is installed separately; this repo
+  only holds the launcher entry for it.
+
+## Disclaimer
+
+This project includes security testing and offensive tools. Use them only
+on systems and networks you own or have written permission to test. You
+are responsible for how you use these tools. The BadUSB scripts marked
+`off_` are for lab and owned computers only.
+
+## License
+
+MIT. See [LICENSE](LICENSE). Fennec files derived from Pwnagotchi keep their
+original license.

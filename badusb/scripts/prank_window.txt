@@ -1,0 +1,10 @@
+REM Name: Window boing
+REM Description: Maximizes and restores the active window a few times with Win+Up / Win+Down
+DELAY 900
+GUI UP
+DELAY 500
+GUI DOWN
+DELAY 500
+GUI UP
+DELAY 500
+GUI DOWN

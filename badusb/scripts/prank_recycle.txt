@@ -1,0 +1,7 @@
+REM Name: Recycle Bin pop-up
+REM Description: Opens the Recycle Bin with the Run box — harmless desktop prank
+DELAY 1000
+GUI r
+DELAY 700
+STRING explorer shell:RecycleBinFolder
+ENTER

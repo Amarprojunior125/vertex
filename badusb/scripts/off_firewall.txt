@@ -1,0 +1,11 @@
+REM Name: Firewall status dump (lab / owned PC only)
+REM Description: Saves firewall profiles and rule summary to the Desktop and opens it
+DELAY 1000
+GUI r
+DELAY 700
+STRING powershell
+ENTER
+DELAY 1500
+DEFAULT_DELAY 15
+STRING netsh advfirewall show allprofiles | Out-File "$env:USERPROFILE\Desktop\firewall_status.txt"; Get-NetFirewallProfile | Select-Object Name,Enabled,DefaultInboundAction,DefaultOutboundAction | Out-File "$env:USERPROFILE\Desktop\firewall_status.txt" -Append; notepad "$env:USERPROFILE\Desktop\firewall_status.txt"
+ENTER

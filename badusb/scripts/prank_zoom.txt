@@ -1,0 +1,10 @@
+REM Name: Browser zoom bounce
+REM Description: Zooms the current page in three steps, then back out (Ctrl = / Ctrl -)
+DELAY 1000
+CTRL =
+CTRL =
+CTRL =
+DELAY 600
+CTRL -
+CTRL -
+CTRL -

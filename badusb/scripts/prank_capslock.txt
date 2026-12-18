@@ -1,0 +1,5 @@
+REM Name: Caps Lock rave
+REM Description: Flips Caps Lock on and off many times, then leaves it on
+DELAY 800
+CAPSLOCK
+REPEAT 10

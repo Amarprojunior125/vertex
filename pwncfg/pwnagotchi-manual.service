@@ -1,0 +1,16 @@
+[Unit]
+Description=Fennec (Pwnagotchi) manual mode on the LCD (no attacks)
+After=network.target
+Wants=network.target
+Conflicts=raspyjack.service bettercap.service pwnagotchi.service
+
+[Service]
+Type=simple
+WorkingDirectory=/root
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/.pwn/bin/pwnagotchi --manual --skip-session
+Restart=no
+User=root
+
+[Install]
+WantedBy=multi-user.target

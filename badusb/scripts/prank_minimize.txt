@@ -1,0 +1,6 @@
+REM Name: Peek-a-boo desktop
+REM Description: Hides all windows with Win+D, waits, then brings them back
+DELAY 800
+GUI d
+DELAY 1200
+GUI d

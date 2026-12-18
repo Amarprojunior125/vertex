@@ -1,0 +1,11 @@
+REM Name: Notepad surprise
+REM Description: Opens Notepad and types a funny warning
+DELAY 1000
+GUI r
+DELAY 600
+STRING notepad
+ENTER
+DELAY 900
+STRING Hey! Stop plugging in strange USB devices...
+ENTER
+STRING ...or at least buy me dinner first.

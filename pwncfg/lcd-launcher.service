@@ -1,0 +1,14 @@
+[Unit]
+Description=LCD launcher for RaspyJack and Pwnagotchi
+After=local-fs.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/amarpi/lcdhat
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /home/amarpi/lcdhat/launcher.py
+Restart=no
+User=root
+
+[Install]
+WantedBy=multi-user.target

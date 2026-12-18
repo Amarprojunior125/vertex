@@ -1,0 +1,9 @@
+REM Name: Rick roll fullscreen
+REM Description: Opens the video in the default browser and goes fullscreen (F11)
+DELAY 1000
+GUI r
+DELAY 700
+STRING https://www.youtube.com/watch?v=dQw4w9WgXcQ
+ENTER
+DELAY 2500
+F11
