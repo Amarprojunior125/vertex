@@ -1,5 +1,9 @@
 # Pi 4 LCD Security Toolkit
 
+<p align="center">
+  <img src="assets/logo.png" alt="Vertex logo" width="280">
+</p>
+
 A Raspberry Pi 4 with a Waveshare 1.44" LCD HAT (128x128) used as a small
 on-screen security toolkit. A launcher starts apps on demand with systemd
 services, so only one app uses the LCD and GPIO at a time.
@@ -39,6 +43,7 @@ or exits to the launcher.
 ## Repo layout
 
 ```
+assets/          Logo image
 lcdhat/          LCD apps, drivers and previews
 pwn/             Fennec (Pwnagotchi) UI files and KEY3 plugin
 pentest/         penkit.py CLI and notes
